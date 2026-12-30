@@ -1,0 +1,664 @@
+<meta charset="utf-8">
+<title>Door Glass Company</title>
+<meta name="claude:search" content="Door Glass Company: decorative glass inserts and blinds between the glass for entry doors, measured and installed in Wake County, North Carolina, and surrounding areas. Browse ODL glass patterns by size, privacy and frame, see estimated installed prices, and text, call or email for a quote.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday sales tool, used at a customer's door
+   IDEA a showroom display rack of glass panels, each hung at true proportion
+   PICTURE the pattern wall itself: tall panels in frames, sized to the real glass
+   COLOUR white ground, near-black ink, patina green lead, brass accent
+   TYPE Archivo 800 display + Inter text
+   LAYOUT laptop: title + filters across top, wall grid below; phone: title, search, filter chips, 2-up wall */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121615);--ink:light-dark(#141817,#eef1ef);--mut:light-dark(#5c6662,#a3aeaa);--line:light-dark(#dfe4e1,#2b3331);--panel:light-dark(#f3f6f4,#1b2120);--pat:light-dark(#2f6b5c,#6fb9a5);--brass:light-dark(#9a6b12,#d9a648);--glass1:light-dark(#dfeef0,#24383b);--glass2:light-dark(#f7fbfb,#162224)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:28px 14px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font:800 clamp(32px,4.4vw,48px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0;user-select:none}
+.sub{color:var(--mut);margin:6px 0 0;font-size:15px}
+.stats{display:flex;gap:22px;font-variant-numeric:tabular-nums}
+.stats b{display:block;font:700 26px/1 Archivo,sans-serif}.stats span{font-size:13px;color:var(--mut)}
+.filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line);padding-block:12px;display:grid;grid-template-columns:minmax(0,1.4fr) repeat(5,minmax(0,1fr)) minmax(0,1.3fr);gap:10px;align-items:end}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=search],input[type=text],input[type=number],select{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px}
+input[type=range]{width:100%;accent-color:var(--pat);height:44px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-block:14px;scrollbar-width:none}
+.chip{flex:none;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,button:focus-visible{outline:2px solid var(--pat);outline-offset:2px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:22px 18px;padding-block:8px 64px}
+.card{background:none;border:0;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px}
+.rack{background:var(--panel);border-radius:14px;height:260px;display:flex;align-items:end;justify-content:center;gap:8px;padding:18px 12px 16px;border:1px solid var(--line);transition:border-color .15s;overflow:hidden}
+.card:hover .rack{border-color:var(--pat)}
+.pn{font:700 18px/1.15 Archivo,sans-serif}
+.pm{font-size:14px;color:var(--mut);display:flex;justify-content:space-between;gap:8px}
+.pm b{color:var(--ink);font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:6px;background:color-mix(in srgb,var(--brass) 18%,transparent);color:var(--brass);margin-left:6px;vertical-align:2px}
+.empty{padding:60px 0;text-align:center;color:var(--mut)}
+dialog{border:0;padding:0;width:min(980px,100vw);max-height:100svh;border-radius:18px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+.dlg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:560px}
+.dshow{background:var(--panel);display:flex;align-items:center;justify-content:center;padding:28px 28px 76px;position:relative}
+.exbar{position:absolute;left:0;right:0;bottom:16px;display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;padding:0 12px}
+.exgo{background:var(--pat);color:#fff;border-color:var(--pat);font-weight:600}
+.exgo.mine{background:var(--brass);border-color:var(--brass)}
+.ph.ex{mix-blend-mode:normal;border-radius:8px;max-height:min(560px,62svh)}
+#dpic{flex-direction:column;gap:10px}
+.ph{display:block;max-width:100%;max-height:224px;width:auto;height:auto;object-fit:contain;mix-blend-mode:multiply}
+.ph.big{max-height:min(520px,60svh)}
+.ref{font-size:13px;color:var(--mut)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ph{mix-blend-mode:normal;border-radius:6px}}
+:root[data-theme=dark] .ph{mix-blend-mode:normal;border-radius:6px}
+.dbody{padding:26px 26px 30px;display:flex;flex-direction:column;gap:16px}
+.dbody h2{font:800 34px/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:20px}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sizes .chip{height:40px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.all summary{cursor:pointer;font-weight:600;padding:6px 0;color:var(--pat)}
+.scroll{overflow-x:auto;max-height:320px;overflow-y:auto}
+.all table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.all th{text-align:left;color:var(--mut);font-weight:500;padding:6px 8px 6px 0;position:sticky;top:0;background:var(--bg)}
+.all td{padding:6px 8px 6px 0;border-top:1px solid var(--line);white-space:nowrap}
+.all tr[data-k]{cursor:pointer}.all tr[data-k]:hover td{background:var(--panel)}
+.all tr.on td{background:color-mix(in srgb,var(--pat) 14%,transparent);font-weight:600}
+.quote{border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.quote table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.quote td{padding:5px 0}.quote td:last-child{text-align:right;white-space:nowrap}
+.quote tr.tot td{border-top:1px solid var(--line);font:700 22px Archivo,sans-serif;padding-top:10px}
+.quote tr.cc td{color:var(--mut);font-size:14px}
+.pro{background:color-mix(in srgb,var(--brass) 12%,transparent);border-radius:12px;padding:12px 14px;font-size:14px}
+.pro[hidden]{display:none}
+.pro table{width:100%;font-variant-numeric:tabular-nums}.pro td:last-child{text-align:right}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.small{font-size:13px;color:var(--mut)}
+.sku{font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
+.so,.std{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px}
+.so{background:color-mix(in srgb,var(--brass) 20%,transparent);color:var(--brass)}
+.std{background:color-mix(in srgb,var(--pat) 16%,transparent);color:var(--pat)}
+#soChip{margin-left:8px;border-style:dashed}
+footer{padding-block:0 40px;font-size:13px;color:var(--mut)}
+.pv{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);white-space:nowrap}
+.pv i{display:inline-flex;gap:2px}.pv i b{display:block;width:7px;height:11px;border-radius:2px;background:var(--line)}
+.pv i b.on{background:var(--pat)}
+.pv strong{color:var(--ink);font-weight:600}
+.card .pv{white-space:normal;flex-wrap:wrap}.card .pv .lv{display:none}
+.privrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.plevels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:6px 0 22px}
+.plv{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.plv.hl{border:2px solid var(--pat)}
+.plv .scene{height:110px;overflow:hidden;position:relative;background:#cfe0e6}
+.plv .scene svg{width:100%;height:100%;display:block}
+.plv .scene::after{content:"";position:absolute;inset:0;background:#fff;opacity:var(--wash,0)}
+.plv div.t{padding:8px 10px;font-size:13px}.plv div.t b{display:block;font:700 16px Archivo,sans-serif}
+@media(max-width:700px){.plevels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.guides{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.gbtn{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--pat);background:none;color:var(--pat);font-weight:600;cursor:pointer}
+.why{background:none;border:0;padding:0 0 0 6px;color:var(--pat);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+#guide{width:min(1060px,100vw)}
+.gwrap{padding:24px 26px 34px;position:relative}
+.gwrap h2{font:800 32px/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0 50px 6px 0}
+.gtabs{display:flex;gap:8px;margin:14px 0 6px}
+.gintro{color:var(--mut);margin:6px 0 18px;max-width:70ch}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.fc{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.fc.hl{border:2px solid var(--pat);box-shadow:0 0 0 4px color-mix(in srgb,var(--pat) 14%,transparent)}
+.fc h3{font:800 22px/1.1 Archivo,sans-serif;margin:0}
+.fc .kick{font-size:13px;color:var(--brass);font-weight:600}
+.fimg{background:#8f8f91;border-radius:10px;height:230px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fimg img{height:100%;width:100%;object-fit:contain}
+.fcap{font-size:12px;color:var(--mut);margin-top:-4px}
+.thumbs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.thumbs button{flex:none;width:52px;height:52px;padding:0;border:2px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:#8f8f91}
+.thumbs button[aria-pressed=true]{border-color:var(--pat)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.prof{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mut)}
+.prof svg{flex:none}
+.fc ul{margin:0;padding-left:18px;font-size:14px}.fc li{margin:3px 0}
+.sw{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.fact{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.fact .chip{height:36px;font-size:14px}
+.gtable{overflow-x:auto;margin-top:22px}
+.gtable table{width:100%;border-collapse:collapse;font-size:14px}
+.gtable th{text-align:left;color:var(--mut);font-weight:500;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+.gtable td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.gtable td:first-child{font-weight:600;white-space:nowrap}
+.gnote{font-size:13px;color:var(--mut);margin-top:16px}
+.tint{display:inline-block;width:46px;height:16px;border-radius:4px;border:1px solid var(--line);vertical-align:-3px}
+.layers{display:flex;gap:3px;align-items:stretch;height:46px}
+.layers i{display:block;width:7px;border-radius:2px;background:linear-gradient(180deg,#cfe7ec,#9fc8d0)}
+.layers i.c{box-shadow:inset -3px 0 0 #c9a54a}
+.layers i.lam{width:13px;background:linear-gradient(90deg,#9fc8d0 0 40%,#f3e7b8 40% 60%,#9fc8d0 60%)}
+.layers b{display:block;width:14px}
+@media(max-width:860px){.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .wide{grid-column:1/-1}.dlg{grid-template-columns:1fr}.dshow{min-height:300px}}
+@media(max-width:600px){.rack .ph{max-height:166px}.filters{position:static;backdrop-filter:none}.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.rack{height:200px}.stats{display:none}.opts{grid-template-columns:1fr 1fr}dialog{border-radius:0;height:100svh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- Color layer: deep teal showroom band, glass-tinted controls, a color per category ---------- */
+:root{--teal:#0f4f4b;--teal2:#1f7a70;--mint:light-dark(#e9f5f2,#132321);--mint2:light-dark(#d5ece6,#1a302d);--gold:#d6a23a;--deep:light-dark(#0f4f4b,#7fd0c0)}
+header.band{background:radial-gradient(120% 140% at 85% -20%,rgba(255,255,255,.16),transparent 55%),linear-gradient(120deg,var(--teal) 0%,#16645d 55%,var(--teal2) 100%);color:#fff;padding-block:30px 24px;position:relative;overflow:hidden}
+header.band::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 90px);pointer-events:none}
+header.band>*{position:relative;z-index:1}
+header h1{color:#fff}
+header .sub{color:#cfe9e3}
+header .stats b{color:#fff}header .stats span{color:#bfe0d8}
+header .gbtn{background:var(--gold);border-color:var(--gold);color:#1d1606}
+header 
+header .gbtn:hover{filter:brightness(1.08)}
+.filters{background:color-mix(in srgb,var(--mint) 94%,transparent);border-block:1px solid var(--mint2)}
+.filters label{color:var(--deep);font-weight:600}
+.filters select,.filters input[type=search]{border-color:var(--mint2);background:var(--bg)}
+input[type=range]{accent-color:var(--teal2)}
+.cats .chip{border-color:color-mix(in srgb,var(--cc,var(--line)) 45%,var(--line));display:inline-flex;align-items:center;gap:8px}
+.cats .chip[data-c]::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--cc,var(--mut))}
+.cats .chip[aria-pressed=true]{background:var(--cc,var(--ink));border-color:var(--cc,var(--ink));color:#fff}
+.cats .chip[aria-pressed=true]::before{background:#fff}
+.card .rack{background:linear-gradient(170deg,color-mix(in srgb,var(--cc,var(--pat)) 14%,var(--panel)),var(--panel) 70%);border-color:color-mix(in srgb,var(--cc,var(--pat)) 25%,var(--line));border-top:4px solid var(--cc,var(--pat));transition:transform .15s,box-shadow .15s,border-color .15s}
+.card:hover .rack{transform:translateY(-3px);box-shadow:0 10px 24px -12px color-mix(in srgb,var(--cc,var(--pat)) 70%,transparent);border-color:var(--cc,var(--pat))}
+.card .pm b{color:var(--deep)}
+.pn{color:var(--ink)}
+.std{background:color-mix(in srgb,var(--teal2) 18%,transparent);color:var(--deep)}
+.so{background:color-mix(in srgb,var(--gold) 26%,transparent);color:light-dark(#7a5208,#f0c46a)}
+.dshow{background:radial-gradient(90% 70% at 50% 35%,color-mix(in srgb,var(--cc,var(--teal2)) 16%,var(--panel)),var(--panel))}
+.dbody h2{color:var(--deep)}
+.quote{border-color:var(--mint2);background:var(--mint)}
+.quote tr.tot td{background:var(--teal);color:#fff;border-top:0;padding:10px 12px}
+.quote tr.tot td:first-child{border-radius:10px 0 0 10px}.quote tr.tot td:last-child{border-radius:0 10px 10px 0}
+.sizes .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+#inst .chip[aria-pressed=true]{background:var(--teal2);border-color:var(--teal2)}
+.exgo{background:var(--teal2);border-color:var(--teal2)}
+.exgo.mine{background:var(--gold);border-color:var(--gold);color:#1d1606}
+.why{color:var(--teal2)}
+#guide .gwrap{padding-top:0}
+#guide h2{margin:0 -26px 0;padding:24px 76px 18px 26px;background:linear-gradient(120deg,var(--teal),var(--teal2));color:#fff}
+#guide .x{z-index:2;background:rgba(255,255,255,.92);color:#123}
+.gtabs .chip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.fc{border-top:4px solid var(--teal2)}
+.fc .kick{color:light-dark(#8a5d0c,#f0c46a)}
+.fc h3{color:var(--deep)}
+.plv .t b{color:var(--deep)}
+footer.band{background:var(--teal);color:#cfe9e3;padding-block:22px 40px;margin-top:8px}
+.contact{margin-top:14px}
+a.gbtn{display:inline-flex;align-items:center;text-decoration:none}
+header .cbtn{background:#fff;border-color:#fff;color:var(--teal);font-weight:700}
+header .cbtn.alt{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55);color:#fff}
+header .guides+.guides .gbtn{height:36px;font-size:15px}
+.how{background:var(--mint);border-bottom:1px solid var(--mint2)}
+.how ol{list-style:none;margin:0;padding:16px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:2px 10px;font-size:14px;color:var(--mut)}
+.how li::before{content:counter(s);grid-row:span 2;width:30px;height:30px;border-radius:50%;background:var(--teal2);color:#fff;font:700 15px/30px Archivo,sans-serif;text-align:center}
+.how li b{color:var(--deep);font-size:15px}
+.ask{border:1px solid var(--mint2);background:var(--mint);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.ask b{color:var(--deep)}
+.ask a.chip{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.ask a.exgo{color:#fff}
+.quote td.small{font-size:13px;color:var(--mut);padding-top:8px;white-space:normal}
+.quote table{width:100%;table-layout:fixed}.quote tr.tot td:last-child{width:110px}
+.pm.pr{font-size:15px;color:var(--ink)}.pm.pr b{font-size:17px}
+.fwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;font-size:14px}
+.fname{font:800 20px Archivo,sans-serif;color:#fff}
+footer a{color:#fff}
+.fnote{color:#bfe0d8;font-size:13px}
+@media(max-width:860px){.how ol{grid-template-columns:repeat(2,minmax(0,1fr))}.fwrap{grid-template-columns:1fr}}
+@media(max-width:480px){.how ol{grid-template-columns:1fr}}
+.mstrip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.mbtn{flex:none;width:124px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px;cursor:pointer;display:grid;gap:3px;text-align:left;font-size:12px;color:var(--mut)}
+.mbtn .mi{height:86px;display:flex;align-items:center;justify-content:center;background:var(--panel);border-radius:8px;overflow:hidden}
+.mbtn .mi img{max-height:86px;max-width:100%;object-fit:contain;mix-blend-mode:multiply}
+.mbtn b{font-size:14px;color:var(--deep)}
+.mbtn .mp{color:var(--ink);font-weight:600}
+.mbtn[aria-pressed=true]{border:2px solid var(--teal);background:var(--mint)}
+.mt{color:var(--teal2);font-size:13px;font-weight:600}
+
+/* ---------- Calmer top: one color block (header), white controls ---------- */
+header.band{padding-block:22px 18px}
+.filters{background:color-mix(in srgb,var(--bg) 94%,transparent);border-top:0;border-bottom:1px solid var(--line)}
+.filters label{color:var(--mut);font-weight:500}
+.filters select,.filters input[type=search]{border-color:var(--line)}
+
+.how{background:var(--bg);border-bottom:1px solid var(--line)}
+.how ol{padding:14px 0}
+@media(max-width:600px){
+ .how ol{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:10px 0}
+ .how li{display:flex;align-items:center;gap:6px;flex:none}
+ .how li::before{width:22px;height:22px;font:700 12px/22px Archivo,sans-serif;grid-row:auto}
+ .how li b{font-size:14px;white-space:nowrap}
+ .how li span{display:none}
+ header.band{padding-block:18px 14px}
+}
+
+.fbtn{display:block;align-self:end;justify-self:end}.fbtn .chip{height:44px;white-space:nowrap}
+.filters{grid-template-columns:repeat(6,minmax(0,1fr))}
+.filters .srch{grid-column:span 5}.filters .fbtn{grid-column:span 1}
+.filters>div:not(.srch):not(.fbtn){grid-column:span 1}
+.filters:not(.open)>div:not(.srch):not(.fbtn){display:none}
+#moreF{border:1.5px solid var(--teal2);color:var(--deep);background:var(--mint);font-weight:600;display:inline-flex;align-items:center;gap:6px}
+#moreF::before{content:"";width:14px;height:12px;background:linear-gradient(currentColor,currentColor) 0 0/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 2px 5px/10px 2px no-repeat,linear-gradient(currentColor,currentColor) 4px 10px/6px 2px no-repeat}
+#moreF[aria-expanded=true]{background:var(--teal2);color:#fff;border-color:var(--teal2)}
+@media(max-width:860px){.filters.open>div:not(.srch):not(.fbtn){grid-column:span 3}}
+@media(max-width:600px){
+ .filters{grid-template-columns:minmax(0,1fr) auto}
+ .filters .srch{grid-column:auto}.filters .fbtn{grid-column:auto}
+ .filters.open>div:not(.srch):not(.fbtn){grid-column:1/-1}
+}
+@media(max-width:600px){.how ol{flex-wrap:wrap;gap:8px 14px;overflow:visible}}
+#clrF[hidden],.chip[hidden]{display:none!important}
+#clrF{border:1.5px solid var(--teal2);color:var(--deep);background:var(--mint);font-weight:600}
+.kindsw{display:inline-flex;margin-top:14px;border:1.5px solid var(--teal2);border-radius:999px;overflow:hidden;background:var(--bg)}
+.kindsw button{border:0;background:none;height:40px;padding:0 16px;font-weight:600;color:var(--deep);cursor:pointer}
+.kindsw button+button{border-left:1px solid var(--mint2)}
+.kindsw button[aria-pressed=true]{background:var(--teal2);color:#fff}
+.mrow{display:grid;gap:6px}.mrow+.mrow{margin-top:12px}
+@media(max-width:600px){.kindsw{display:flex;width:100%}.kindsw button{flex:1;padding:0 8px}}
+.quote tr.tot td[colspan]{border-radius:10px!important}
+.quote tr.tot td[colspan]{text-align:left!important}
+.wide[hidden]{display:none!important}
+#oLtW[hidden]{display:none!important}
+.fn{display:flex;align-items:center;gap:10px;margin:10px auto 0;max-width:440px;padding:6px 12px 6px 6px;border-radius:12px;background:color-mix(in srgb,currentColor 7%,transparent);font-size:13px;line-height:1.35;text-align:left}.fn img{width:58px;height:58px;object-fit:cover;border-radius:8px;flex:none}
+#kindSw[hidden]{display:none!important}
+header.band{align-items:stretch}
+header>div:first-child{display:flex;flex-direction:column;justify-content:flex-end}
+.hright{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:14px}
+.hright .guides{margin-top:0}.hright .gbtn{height:36px;font-size:15px}
+header .contact{margin-top:18px}
+@media(max-width:600px){.hright{align-items:flex-start}header .contact{margin-top:14px}}
+@media(max-width:600px){.guides.contact{flex-wrap:nowrap;gap:6px}.guides.contact .cbtn{height:38px;padding:0 11px;font-size:14px;white-space:nowrap;flex:0 1 auto;min-width:0}}
+@media(max-width:360px){.guides.contact .cbtn{padding:0 8px;font-size:13px}}
+@media(max-width:600px){.how ol{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px 0;overflow:visible;flex-wrap:nowrap}.how li{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;text-align:center;flex:initial}.how li::before{margin:0}.how li b{white-space:normal;font-size:13px;line-height:1.2}}
+.how b i{font-style:normal}.how b .sm{display:none}
+@media(max-width:600px){.how b .lg{display:none}.how b .sm{display:inline}}
+@media(max-width:600px){.guides.contact .cbtn{flex:1 1 auto;justify-content:center;text-align:center}.hright{align-self:stretch;width:100%}.hright .guides{width:100%}.hright .guides .gbtn{flex:1 1 0;justify-content:center;text-align:center}}
+.gtabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:14px 0 4px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--teal2) 14%,transparent);border:1.5px solid var(--teal2)}
+.gtabs .chip{height:46px;border:0;border-radius:999px;background:transparent;color:var(--deep);font-size:17px;font-weight:700;justify-content:center;text-align:center}
+.gtabs .chip[aria-pressed=true]{background:var(--teal2);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.ghint{margin:2px 0 10px;font-size:13px;color:var(--mut);text-align:center}
+#gfChip{border:1.5px solid var(--teal2);background:var(--mint);color:var(--deep);font-weight:600}
+</style>
+
+<header class="band">
+  <div>
+    <h1 id="ttl">Door Glass Company</h1>
+    <p class="sub">Decorative glass inserts and blinds between the glass for your entry doors. Measured and installed in Wake County and surrounding areas.</p>
+    <div class="guides contact"><a class="gbtn cbtn" href="tel:+19196324834">Call (919) 632-4834</a><a class="gbtn cbtn alt" href="sms:+19196324834">Text us</a><a class="gbtn cbtn alt" href="mailto:dblimgii@gmail.com?subject=Door%20glass%20quote">Email</a></div>
+  </div>
+  <div class="hright"><div class="guides"><button class="gbtn" data-g="frames">Frame &amp; Glass Guide</button></div>
+  <div class="stats"><div><b id="sP">–</b><span>patterns</span></div><div><b id="sS">–</b><span>sizes</span></div><div><b id="sV">–</b><span>options</span></div></div></div>
+</header>
+<section class="band how" aria-label="How it works"><ol>
+  <li><b>Pick a look</b><span>Browse the patterns below. Filter by size, privacy and frame.</span></li>
+  <li><b><i class="lg">Text, call or email</i><i class="sm">Contact us</i></b><span>Send us the pattern you like, or tap "Ask about this one" on any pattern.</span></li>
+  <li><b>We measure</b><span>We measure your door and confirm the exact insert and price.</span></li>
+  <li><b>We install</b><span>We replace your existing glass, or cut a new opening into a solid door.</span></li>
+</ol></section>
+
+<div class="filters band" role="search">
+  <div class="wide srch"><label for="q">Search</label><input id="q" type="search" placeholder="Pattern or size, like 22x64"></div>
+  <div class="fbtn"><button class="chip" id="moreF" type="button" aria-expanded="false">More filters</button></div>
+  <div><label for="fSize">Glass size</label><select id="fSize"><option value="">Any size</option></select></div>
+  <div><label for="fFit">Frame kit size</label><select id="fFit"><option value="">Any frame size</option></select></div>
+  <div><label for="fCam">Caming</label><select id="fCam"><option value="">Any caming</option></select></div>
+  <div><label for="fPv">Privacy (0–10)</label><select id="fPv"><option value="">Any privacy</option><option value="0">0 · clear view</option><option value="1">1 or more</option><option value="4">4 or more</option><option value="7">7 or more</option><option value="9">9 or 10</option><option value="A">Adjustable (blinds)</option></select></div>
+  <div><label for="fFt">Frame</label><select id="fFt"><option value="">Any frame</option></select></div>
+  <div class="wide"><label for="fMax">Installed price up to <b id="maxOut"></b></label><input id="fMax" type="range" min="400" max="4500" step="25" value="4500"></div>
+</div>
+
+<div class="band"><div class="kindsw" id="kindSw" role="group" aria-label="Show"><button data-k="door">Door glass</button><button data-k="sidelight">Sidelights</button><button data-k="transom">Transoms</button></div><div class="cats" id="cats"></div></div>
+<main class="band"><div class="wall" id="wall"><p class="empty">Loading the catalog…</p></div></main>
+<footer class="band"><div class="fwrap"><div><b class="fname">Door Glass Company</b><br>Serving Wake County and surrounding areas<br><a href="tel:+19196324834">(919) 632-4834</a> · call or text<br><a href="mailto:dblimgii@gmail.com">dblimgii@gmail.com</a></div><div class="fnote">Prices shown are estimates for the glass insert, NC sales tax, delivery and installation ($225 labor to replace existing glass, $350 to cut a new opening into a solid door). We confirm the exact insert and price after measuring your door. Patterns and product photos are from ODL, the door glass manufacturer; Door Glass Company is an independent installer and is not affiliated with ODL. Privacy numbers (0 to 10) are ODL's published ratings where available; ≈ marks an estimate. Frame kit size is about 2 inches larger than the glass each way.</div></div></footer>
+
+<dialog id="dlg"><div class="dlg">
+  <div class="dshow"><button class="x" id="close" aria-label="Close">×</button><div id="dpic" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center"></div><div id="exbar" class="exbar"></div></div>
+  <div class="dbody">
+    <div><h2 id="dName"></h2><div class="small" id="dCat"></div></div>
+    <div><label id="dSizesL">Door glass size (inches)</label><div class="sizes" id="dSizes"></div></div>
+    <div id="dMatchW" hidden><div id="dMatch"></div></div>
+    <div class="opts">
+      <div id="oLtW" hidden><label for="oLt">Grilles</label><select id="oLt"></select></div>
+      <div><label for="oFt">Frame <button class="why" data-g="frames" type="button">What's the difference?</button></label><select id="oFt"></select></div>
+      <div><label for="oFc">Frame color</label><select id="oFc"></select></div>
+      <div><label for="oCm">Caming / blind color</label><select id="oCm"></select></div>
+      <div><label for="oGl">Glass <button class="why" data-g="glass" type="button">Explain</button></label><select id="oGl"></select></div>
+    </div>
+    <div class="privrow" id="dPriv"></div>
+    <div><label>Install</label><div class="sizes" id="inst"><button class="chip" data-t="swap">Replace existing glass</button><button class="chip" data-t="cut">Cut into solid door</button></div></div>
+    <div class="quote"><table><tbody id="qt"></tbody></table></div>
+    <div class="ask" id="ask"></div>
+    <div class="sku" id="dSku"></div>
+    <details class="all"><summary id="allSum"></summary><div class="scroll"><table><thead><tr><th>Frame</th><th>Color</th><th>Caming / blinds</th><th>Glass</th><th>Privacy</th><th>Installed</th></tr></thead><tbody id="allT"></tbody></table></div></details>
+  </div>
+</div></dialog>
+
+<dialog id="guide"><div class="gwrap">
+  <button class="x" id="gclose" aria-label="Close">×</button>
+  <h2 id="gTitle">Frame &amp; Glass Guide</h2>
+  <div class="gtabs"><button class="chip" data-gt="frames">Frames</button><button class="chip" data-gt="glass">Glass</button></div>
+  <p class="ghint">Tap Frames or Glass to see the options.</p>
+  <div id="gBody"></div>
+</div></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money0=n=>'$'+Math.round(n).toLocaleString('en-US');
+const TAX=.0725, CARD=.032;
+const DEF={lab:350,swap:225};
+const K={...DEF};const PRO=false;
+const custInsert=b=>b;
+let INST='swap';try{INST=localStorage.getItem('dgc-inst')||'swap'}catch(e){}
+const isDoorM=m=>!m||!m.k||m.k==='door';
+const SHOW_KINDS=false;/* set to true to bring back the Sidelights and Transoms views */
+let VIEW='door';try{VIEW=localStorage.getItem('gis-view')||'door'}catch(e){}if(!SHOW_KINDS)VIEW='door';
+const KM=m=>VIEW==='door'?(isDoorM(m)||m.k==='addon'):m.k===VIEW;
+const KLAB={door:'Door glass',sidelight:'Sidelight',transom:'Transom'};
+const PREF={door:['22x64','22x36','22x48','22x80','20x64'],sidelight:['8x64','7x64','8x80','8x48','8x36'],transom:['22x15.25','22x17','25x15.25','21.31x15.94','61.5x11.875']};
+const labor=m=>(!isDoorM(m)||INST==='swap')?K.swap:K.lab;
+const installed=(b,m)=>b+labor(m);
+const CAM={patina:'#7a8a5a','black chrome':'#3a3d40',nickel:'#a9adb0','satin nickel':'#b5b8ba','platinum nickel':'#c3c6c8','brass':'#b8902f','bronze':'#6b4a2d','wrought iron':'#3b3b3b'};
+const camColor=c=>{c=(c||'').toLowerCase();for(const k in CAM)if(c.includes(k))return CAM[k];return '#8d9693'};
+const CC={'All':'#334155','Decorative':'#b0632a','Privacy & textured':'#6a52b3','Clear':'#2588c4','Grilles & divided lights':'#2f7d5b','Blinds + glass':'#b23f63','Add-on blinds':'#8a4f9e','Spotlights (modern)':'#c98a14','Vent lights':'#3e7393'};
+const CATS=['All','Decorative','Privacy & textured','Clear','Grilles & divided lights','Blinds + glass','Add-on blinds','Spotlights (modern)','Vent lights'];
+let DATA=[],cat='All',cur=null,curM=null;
+let TH={};const PB={},PBP={};let MAN=null;
+/* Photos are packed into sheet images (img/*.webp) listed in img/manifest.json; each picture is cut out of its sheet in the browser when needed */
+const SH={};const sheet=f=>SH[f]||(SH[f]=new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>{delete SH[f];rej()};i.src='img/'+f}));
+const crop=r=>sheet(r[0]).then(im=>new Promise(res=>{const c=document.createElement('canvas');c.width=r[3];c.height=r[4];c.getContext('2d').drawImage(im,r[1],r[2],r[3],r[4],0,0,r[3],r[4]);c.toBlob(b=>res(URL.createObjectURL(b)),'image/webp',.9)}));
+function loadB(name){if(!name||PB[name])return;PB[name]={}}
+function need(b,k){const id=b+'|'+k;if(PBP[id]||!MAN||!MAN.p[b]||!MAN.p[b][k])return false;PBP[id]=1;crop(MAN.p[b][k]).then(u=>{PB[b][k]=u;if(curM&&curM.b===b&&$('dlg').open&&!EXV)opts()}).catch(()=>{delete PBP[id]});return true}
+
+function panel(w,h,sh,cam,maxH,maxW){
+  if(!w||!h){w=22;h=36}
+  const s=Math.min(maxH/(h+4),maxW/(w+4));const W=(w+4)*s,H=(h+4)*s,f=2*s;
+  const id='g'+Math.random().toString(36).slice(2,7);
+  const r=sh?Math.min(W/2,H/2):3;
+  const clip=sh?`M0 ${r} A ${W/2} ${r} 0 0 1 ${W} ${r} V ${H} H 0 Z`:`M0 0 H${W} V${H} H0 Z`;
+  const cc=camColor(cam);
+  const lines=[];const n=Math.max(1,Math.round(h/16));
+  for(let i=1;i<=n;i++)lines.push(`<line x1="${f}" x2="${W-f}" y1="${f+(H-2*f)*i/(n+1)}" y2="${f+(H-2*f)*i/(n+1)}" stroke="${cc}" stroke-width="1.2" opacity=".55"/>`);
+  return `<svg width="${W.toFixed(1)}" height="${H.toFixed(1)}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--glass1)"/><stop offset="1" stop-color="var(--glass2)"/></linearGradient></defs><path d="${clip}" fill="var(--bg)" stroke="var(--line)"/><path d="${clip}" transform="translate(${f} ${f}) scale(${(W-2*f)/W} ${(H-2*f)/H})" fill="url(#${id})"/>${lines.join('')}<line x1="${W*.62}" y1="${f+4}" x2="${W*.3}" y2="${H-f-4}" stroke="#fff" stroke-width="${Math.max(2,W*.05)}" opacity=".35"/></svg>`;
+}
+function bySize(a,b){const A=parseSize(a)||[999,999],B=parseSize(b)||[999,999];return A[0]-B[0]||A[1]-B[1]||String(a).localeCompare(String(b))}
+function parseSize(t){const m=String(t||'').match(/([\d.]+)\s*[x×*]\s*([\d.]+)/i);return m?[+m[1],+m[2]]:null}
+function matchModel(m){
+  const sz=$('fSize').value; if(sz&&m.s!==sz)return false;
+  const fit=parseSize($('fFit').value); if(fit){if(!m.w)return false;if(Math.abs(m.w+2-fit[0])>.6||Math.abs(m.h+2-fit[1])>.6)return false}
+  return true;
+}
+const isSO=v=>/special order/i.test(v[5]||'');
+let HIDE_SO=false;try{HIDE_SO=localStorage.getItem('dgc-so')==='1'}catch(e){}
+const vv=()=>{const a=curM.v.filter(v=>!HIDE_SO||!isSO(v));return a.length?a:curM.v};
+const LTS=a=>a.sort((x,y)=>x===y?0:x==='No grilles'?-1:y==='No grilles'?1:((parseInt(x)||99)-(parseInt(y)||99))||x.localeCompare(y));
+const vvL=()=>{const a=vv(),s=$('oLt').value;return $('oLtW').hidden||!s?a:a.filter(v=>(v[13]||'')===s)};
+function ltChange(){fill($('oFt'),[...new Set(vvL().map(v=>v[2]))].filter(Boolean),true);opts()}
+/* Privacy: ODL's rating (None/Low/Medium/High/Maximum) from each pattern's ODL product page; textures with their own rating set it per glass option */
+const PL=['None','Low','Medium','High','Maximum'];
+const PV={"Baroque": "Low", "Bay Point": "Medium", "Berkley": "Low", "Blanca": "Maximum", "Briselle": "Low", "Calandra": "High", "Chinchilla": "High", "Clear Doorglass": "None", "Clear Glass": "None", "Contoured Grilles Between Glass": "None", "Courtyard": "Maximum", "Craftsman One Lights": "None", "Crosswalk": "High", "Cumulus": "Low", "Cyndi": "Maximum", "Dorian": "High", "Double Waterglass": "Low", "Edgewood": "None", "Elegant Star": "Low", "Empire": "High", "Enclosed Blinds": "Adjustable", "External Grilles": "None", "Fragrance": "Maximum", "Garrison": "None", "Grace": "High", "Grilles Between Glass": "None", "Heirlooms": "Medium", "High Point": "High", "Jameston": "None", "Karma": "Low", "Laurel": "None", "Majestic": "Medium", "Margate": "Maximum", "Micro-granite": "Maximum", "Mistify": "Low", "Mohave": "Medium", "Monterey": "High", "Neo": "High", "Nouveau": "Low", "Oak Park": "Low", "Paris": "Medium", "Pembrook": "None", "Prestige": "High", "Rain": "Medium", "Renewed Impressions": "Medium", "Rill": "High", "Riverwood": "None", "Simulated Divided Lights": "None", "Spotlights": "None", "Sterling": "High", "Streamed": "Maximum", "Topaz": "Maximum", "Triple-glazed Enclosed Blinds": "Adjustable", "Add-On Blinds": "Adjustable", "Vapor": "Low", "Vents": "None", "Vilano": "High", "Vintage Craftsman": "None", "Waterside": "High", "Wide Reed": "High"};
+const TX={'Micro-Granite':'Maximum','Streamed':'Maximum','Frosted':'Maximum','Cubed':'Maximum','Blanca':'Maximum','Chinchilla':'High','Wide Reed':'High','Rain':'Medium','Vapor':'Low','Cumulus':'Low','Baroque':'Low','Mistify':'Low','Double Waterglass':'Low'};
+const MULTI=new Set(['Craftsman One Lights','Spotlights','Simulated Divided Lights','Grilles Between Glass','Grid Lites']);
+function privOf(p,v){if(PV[p.n]==='Adjustable')return 'Adjustable';const g=(v[5]||'').replace(/\u00a0/g,' ');if(MULTI.has(p.n)||p.n==='Clear Doorglass'){for(const t in TX)if(g.includes(t))return TX[t];return 'None'}return PV[p.n]||null}
+const pvIdx=r=>PL.indexOf(r);
+/* 0-10 privacy numbers: ODL's own number scale (0 = transparent, 10 = opaque), last printed in ODL's 2022 Full Line Catalog; newer designs from ODL and Western Reflections dealer listings; designs launched after ODL dropped numbers in 2023 are estimated from ODL's level (marked ≈) */
+const NUM={'Blanca':9,'Chinchilla':9,'Cumulus':8,'Micro-granite':9,'Rain':9,'Streamed':9,'Vapor':6,'Courtyard':9,'Crosswalk':8,'Dorian':8,'Elegant Star':5,'Grace':7,'Heirlooms':6,'Majestic':6,'Mistify':6,'Mohave':7,'Monterey':7,'Nouveau':6,'Oak Park':5,'Paris':4,'Renewed Impressions':7,'Topaz':9,'Waterside':8,
+ 'Bay Point':6,'Berkley':3,'Briselle':3,'Calandra':8,'Empire':8,'Garrison':1,'Margate':9,'Prestige':7,'Rill':8,'Sterling':6,'Vilano':8,'Wide Reed':8,
+ 'Ashbury':9,'Edgewood':8,'Jameston':7,'Laurel':7,'Pembrook':8,'Riverwood':9,'Vintage Craftsman':6};
+const NSRC={};['Blanca','Chinchilla','Cumulus','Micro-granite','Rain','Streamed','Vapor','Courtyard','Crosswalk','Dorian','Elegant Star','Grace','Heirlooms','Majestic','Mistify','Mohave','Monterey','Nouveau','Oak Park','Paris','Renewed Impressions','Topaz','Waterside'].forEach(n=>NSRC[n]='ODL 2022 catalog');
+['Bay Point','Berkley','Briselle','Calandra','Empire','Garrison','Margate','Prestige','Rill','Sterling','Vilano','Wide Reed'].forEach(n=>NSRC[n]='ODL dealer listing');
+const WR=new Set(['Ashbury','Edgewood','Jameston','Laurel','Pembrook','Riverwood','Vintage Craftsman']);WR.forEach(n=>NSRC[n]='Western Reflections (ODL) rating');
+const EST={'Baroque':5,'Karma':5,'Double Waterglass':5,'High Point':8,'Neo':8,'Cyndi':9,'Fragrance':9};
+const TXN={'Micro-Granite':9,'Streamed':9,'Frosted':9,'Cubed':9,'Blanca':9,'Chinchilla':9,'Rain':9,'Cumulus':8,'Wide Reed':8,'Vapor':6,'Mistify':6};
+const TXE={'Baroque':5,'Double Waterglass':5};
+function privNum(p,v){if(PV[p.n]==='Adjustable')return ['A'];const g=(v[5]||'').replace(/ /g,' ');
+  if(MULTI.has(p.n)||p.n==='Clear Doorglass'){for(const t in TXN)if(g.includes(t))return [TXN[t],0,'ODL rating for '+t+' glass'];for(const t in TXE)if(g.includes(t))return [TXE[t],1,'estimated from ODL level'];return [0,0,'clear glass (0 on ODL\'s scale)']}
+  if(NUM[p.n]!=null)return [NUM[p.n],0,NSRC[p.n]];if(EST[p.n]!=null)return [EST[p.n],1,'estimated from ODL level'];if(PV[p.n]==='None')return [0,0,'clear glass (0 on ODL\'s scale)'];return [null]}
+const segC=k=>`hsl(${198+k*2} ${55+k*2}% ${70-k*4.2}%)`;
+const lvlOk=(p,v)=>v[8]&&!WR.has(p.n);
+function pvMeter(v,label,p){const n=v[9];if(n==null)return `<span class="pv">Privacy: not rated</span>`;if(n==='A')return `<span class="pv">${label?label+' ':''}<strong>Adjustable</strong> (blinds open or close)</span>`;const lv=p?(lvlOk(p,v)?v[8]:null):v[11];return `<span class="pv" title="${esc(v[12]||'')}">${label?label+' ':''}<i>${[1,2,3,4,5,6,7,8,9,10].map(k=>`<b class="${k<=n?'on':''}" style="width:4px;${k<=n?'background:'+segC(k):''}"></b>`).join('')}</i><strong>${v[10]?'≈':''}${n}/10</strong>${lv&&lv!=='Adjustable'?`<em class="lv" style="font-style:normal">· ODL: ${lv}</em>`:''}</span>`}
+function pvRange(vs){const ns=[...new Set(vs.map(v=>v[9]))].filter(n=>n!=null);if(!ns.length)return `<span class="pv">Privacy: not rated</span>`;if(ns.includes('A'))return pvMeter(vs.find(v=>v[9]==='A'),'Privacy');if(ns.length===1)return pvMeter(vs.find(v=>v[9]===ns[0]),'Privacy');ns.sort((a,b)=>a-b);const lo=ns[0],hi=ns[ns.length-1];return `<span class="pv">Privacy <i>${[1,2,3,4,5,6,7,8,9,10].map(k=>`<b class="${k<=hi?'on':''}" style="width:4px;${k<=hi?'background:'+segC(k)+';':''}${k<=lo?'':'opacity:.4'}"></b>`).join('')}</i><strong>${lo}–${hi}/10</strong> by glass</span>`}
+function matchPv(v){const f=$('fPv').value;if(!f)return true;const n=v[9];if(f==='A')return n==='A';if(n==null||n==='A')return false;return f==='0'?n===0:n>=+f}
+const T2L={};function t2(p,k){if(!k)return null;if(TH[k])return TH[k];const e=MAN&&MAN.t2&&MAN.t2[k];if(e&&!T2L[k]){T2L[k]=1;crop(e).then(u=>{TH[k]=u;render()}).catch(()=>{})}return null}
+let GF='';/* glass-type filter set from the Frame & Glass Guide */
+function matchVar(v){const c=$('fCam').value,col='',ft=$('fFt').value;return(!c||v[4]===c)&&(!col||v[3]===col)&&(!ft||v[2]===ft)&&(!HIDE_SO||!isSO(v))&&matchPv(v)&&(!GF||glassKey(v[5])===GF)}
+const FIDS=['q','fSize','fFit','fCam','fPv','fFt'];
+const fActive=()=>FIDS.filter(id=>$(id).value).length+(+$('fMax').value<+$('fMax').max?1:0)+(cat!=='All'?1:0)+(GF?1:0);
+function syncClr(){const c=$('clrF');if(c)c.hidden=!fActive();const gc=$('gfChip');if(gc){gc.hidden=!GF;const gg=GF&&GL.find(x=>x.k===GF);gc.textContent=gg?'Glass: '+gg.t+'  ✕':''}const n=['fSize','fFit','fCam','fPv','fFt'].filter(id=>$(id).value).length+(+$('fMax').value<+$('fMax').max?1:0),mb=$('moreF');if(mb&&mb.getAttribute('aria-expanded')!=='true')mb.textContent='More filters'+(n?' ('+n+')':'')}
+function clearF(){GF='';FIDS.forEach(id=>$(id).value='');$('fMax').value=$('fMax').max;cat='All';[...$('cats').querySelectorAll('[data-c]')].forEach(x=>x.setAttribute('aria-pressed',x.dataset.c==='All'));render()}
+document.addEventListener('click',e=>{if(e.target.closest('#clrF,.clr2'))clearF();else if(e.target.closest('#gfChip')){GF='';render()}});
+function render(){
+  $('fMax').parentElement.hidden=VIEW!=='door';
+  const q=$('q').value.trim().toLowerCase(), max=+$('fMax').value;
+  $('maxOut').textContent=max>=4500?'any':money0(max);
+  const cards=[];
+  for(const p of DATA){
+    if(cat!=='All'&&p.cat!==cat)continue;
+    const nameHit=!q||p.n.toLowerCase().includes(q);
+    let best=null,ms=[];
+    for(const m of p.m){
+      if(!matchModel(m))continue;
+      if(q&&!nameHit&&!m.s.toLowerCase().includes(q)&&!m.v.some(v=>v[0].includes(q))&&!m.id.toLowerCase().includes(q))continue;
+      const vs=m.v.filter(matchVar);if(!vs.length)continue;
+      const lo=Math.min(...vs.map(v=>v[1]));if(VIEW==='door'&&max<4500&&installed(lo)>max)continue;
+      ms.push(m);m._lo=lo;m._cam=vs[0][4];
+    }
+    if(!ms.length)continue;
+    const dms=ms.filter(KM),xms=ms.filter(m=>!isDoorM(m)&&m.k!=='addon'),base=dms;if(!base.length)continue;
+    for(const m of base)if(!best||m._lo<best.lo)best={lo:m._lo,m,cam:m._cam};
+    const xk=new Set(xms.map(m=>m.k)),xtxt=(SHOW_KINDS&&VIEW==='door'&&dms.length&&xms.length?'+ matching '+[xk.has('sidelight')?'sidelights':'',xk.has('transom')?'transoms':''].filter(Boolean).join(' & '):'')||(VIEW==='transom'?[...new Set(base.map(m=>m.shp).filter(Boolean))].sort((a,b)=>SHO[a]-SHO[b]).map(x=>x[0].toUpperCase()+x.slice(1)).join(' · '):'');
+    const soN=base.reduce((a,m)=>a+m.v.filter(v=>matchVar(v)&&isSO(v)).length,0);
+    const shown=[...base].filter(m=>m.w&&!m.tr).sort((a,b)=>b.h*b.w-a.h*a.w).slice(0,3).reverse();
+    const withPh=base.filter(m=>m.ph&&TH[m.ph]);
+    const hero=PREF[VIEW].map(z=>withPh.find(m=>m.s===z)).find(Boolean)||withPh.slice().sort((a,b)=>(b.h||0)-(a.h||0))[0];
+    let heroSrc=hero?TH[hero.ph]:'';if(hero&&($('fFt').value||$('fCam').value||$('fPv').value)){const mv=hero.v.filter(matchVar);if(mv.length&&!mv.some(v=>v[7]===hero.ph)){const u=t2(p,(mv.find(v=>v[7])||[])[7]);if(u)heroSrc=u}}
+    const rack=hero?`<img class="ph" src="${heroSrc}" alt="${esc(p.n)} door glass" loading="lazy">`:(shown.length?shown:[base[0]]).map(m=>panel(m.w,m.h,m.sh,best.cam,210,70)).join('');
+    cards.push(`<button class="card" data-p="${esc(p.n)}" style="--cc:${CC[p.cat]||'#1f7a70'}"><div class="rack">${rack}</div><div class="pn">${esc(p.n)}${p.disc?'<span class="tag">Discontinued</span>':''}</div>${p.mine?`<div><span class="std">★ Our installs</span></div>`:''}${soN?`<div><span class="so" title="${soN} special-order glass option${soN>1?'s':''}; the rest are standard">◆ Some special order</span></div>`:''}<div>${pvRange(base.flatMap(m=>m.v.filter(matchVar)))}</div><div class="pm pr"><span>${VIEW==='door'&&isDoorM(best.m)?`Installed from <b>${money0(installed(best.lo))}</b>`:'<b>Contact for a quote</b>'}</span></div><div class="pm"><span>${base.length} size${base.length>1?'s':''}</span></div>${xtxt?`<div class="pm"><span class="mt">${xtxt}</span></div>`:''}</button>`);
+  }
+  $('wall').innerHTML=cards.length?cards.join(''):'<p class="empty">Nothing matches those filters. Try a different size or raise the price limit.<br><button class="chip clr2" type="button" style="margin-top:14px">✕ Clear filters</button></p>';
+  syncClr();
+}
+function openP(name){
+  cur=DATA.find(p=>p.n===name);if(!cur)return;$('oLt').innerHTML='';EXV=false;EXI=0;
+  $('dlg').style.setProperty('--cc',CC[cur.cat]||'#1f7a70');$('dName').textContent=cur.n;$('dCat').textContent=cur.cat+' · ODL door glass';
+  const ms=cur.m.filter(matchModel);const pool=ms.length?ms:cur.m;const dl=pool.filter(KM);const list=(dl.length?dl:(VIEW==='door'?pool:cur.m.filter(KM).length?cur.m.filter(KM):pool)).slice().sort((a,b)=>(SHO[a.shp]||0)-(SHO[b.shp]||0)||bySize(a.s,b.s));const mx=[];/* each view shows only its own kind; use the Door glass / Sidelights / Transoms switch to see the others */const fl=list.filter(m=>m.v.some(matchVar)),pl=fl.length?fl:list,wp=pl.filter(m=>m.ph&&TH[m.ph]);const first=PREF[VIEW].map(z=>wp.find(m=>m.s===z)).find(Boolean)||wp.slice().sort((a,b)=>(b.h||0)-(a.h||0))[0]||pl[0];
+  $('dSizes').innerHTML=list.map((m,i)=>`<button class="chip" data-i="${cur.m.indexOf(m)}" aria-pressed="${m===first}">${esc(sizeLab(m))}</button>`).join('');
+  $('dSizesL').textContent=(cur.cat==='Add-on blinds'?'Blind':VIEW==='door'?(dl.length?'Door glass':''):KLAB[VIEW])+(VIEW==='door'&&!dl.length?'Size (inches)':' size (inches)');
+  $('dMatchW').hidden=!mx.length;
+  const mcard=m=>{const lo=Math.min(...m.v.map(v=>v[1]));const pic=m.ph&&TH[m.ph]?`<img src="${TH[m.ph]}" alt="" loading="lazy">`:panel(m.w,m.h,m.sh,'',80,100);return `<button class="mbtn" data-i="${cur.m.indexOf(m)}" aria-pressed="false"><span class="mi">${pic}</span><b>${KLAB[m.k||'door']}</b><span>${esc(sizeLab(m,1))}</span><span class="mp">from ${money0(installed(lo,m))}</span></button>`};
+  $('dMatch').innerHTML=['door','sidelight','transom'].map(k=>{const g=mx.filter(m=>(m.k||'door')===k).sort((a,b)=>bySize(a.s,b.s));return g.length?`<div class="mrow"><label>${k==='door'?'Matching door glass':k==='sidelight'?'Matching sidelights':'Matching transoms'}</label><div class="mstrip">${g.map(mcard).join('')}</div></div>`:''}).join('');
+  pickM(first);
+  $('dlg').showModal();
+}
+function fill(sel,vals,keep){const v=keep&&vals.includes(sel.value)?sel.value:vals[0];sel.innerHTML=vals.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');sel.value=v}
+const sizeLab=(m,short)=>{let t=m.lab?m.lab.replace(/ transom$/,''):m.s;if(m.sh)t=t.replace(/ (AT|RT)$/,'')+' '+(m.sh==='AT'?'arch':'round top');if(m.shp&&!short)t+=' · '+m.shp;return t};
+const FIMG={'Evolve|White':'evolve-white-close','Evolve|Oak':'evolve-oak-close','ZEEL|White':'zeel-close','ZEEL|Black':'zeel-black','Keystone|White':'keystone-close','Craftsman|White':'craft-white-close','Craftsman|Oak':'craft-oak-close','Craftsman|Mahogany':'craft-mah','Standard|White':'standard-white-close','Standard|Oak':'standard-oak-close'};
+function photoFrame(k){const n=(k||'').split('__').pop();const t=(n.match(/[_-](F1|F2|F5|F8|FZ|SW|FK|evo)(?=[_\-.]|$|t$|oak)/ig)||[]).pop();const c=t?t.slice(1).toUpperCase():null;const oak=/oak/i.test(n)||/F\dt(?=$|[_.])/i.test(n)||/_t$/.test(n)||/-Tan-GO$/i.test(n);const f=c==='FZ'?'ZEEL':(c==='SW'||c==='FK')?'Keystone':c==='F2'?'Craftsman':c?'Evolve':null;return f?{f,c:oak?'Oak':'White'}:(oak?{f:null,c:'Oak'}:null)}
+function addFN(v,k){const d=$('dpic');const o=d.querySelector('.fn');if(o)o.remove();const sf=v[2]||'';const raw=v[3]||'';const col=/oak/i.test(raw)?'Oak':/mahog/i.test(raw)?'Mahogany':/black/i.test(raw)?'Black':'White';const img=FIMG[sf+'|'+col]||FIMG[sf+'|White'];if(!img)return;const ph=photoFrame(k);let what;if(ph&&ph.f){const same=ph.f===sf||(ph.f==='Evolve'&&sf==='Standard');if(same&&ph.c===col)return;what=`ODL's ${ph.c.toLowerCase()} ${ph.f} version`}else{if(col===(ph?ph.c:'White'))return;what=`a ${(ph?ph.c:'white').toLowerCase()} frame`}d.insertAdjacentHTML('beforeend',`<div class="fn"><img src="frames/${img}.webp" alt="${esc(sf)} ${esc(col)} frame close-up"><span>Photo shows ${what}. Your frame: <b>${esc(sf)} ${esc(col)}</b></span></div>`)}
+const SHO={rectangle:1,ellipse:2,'half round':3};
+function pickM(m){
+  curM=m;
+  [...$('dSizes').children,...$('dMatch').querySelectorAll('[data-i]')].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===cur.m.indexOf(m)));
+  const uniq=a=>[...new Set(a)].filter(Boolean);
+  const lts=LTS([...new Set(vv().map(v=>v[13]||''))]);$('oLtW').hidden=lts.length<2;const fresh=!$('oLt').options.length;fill($('oLt'),lts,true);let FPV=null;if(fresh){const mv=vv().filter(matchVar),pool=mv.length?mv:vv();const pfOk=v=>{const ph=photoFrame(v[7]);const col=/oak/i.test(v[3]||'')?'Oak':'White';if(!ph)return col==='White'?2:1;return (ph.f&&(ph.f===v[2]||(ph.f==='Evolve'&&v[2]==='Standard'))?2:ph.f?0:1)+(ph.c===col?1:0)};const byOk=a=>a.slice().sort((x,y)=>pfOk(y)-pfOk(x));const pv=byOk(pool.filter(v=>v[7]&&v[7]===m.ph))[0]||byOk(pool.filter(v=>v[7]))[0]||pool[0];FPV=pv||null;if(pv&&lts.includes(pv[13]||''))$('oLt').value=pv[13]||''}
+  fill($('oFt'),uniq(vvL().map(v=>v[2])),true);
+  opts();
+  if(FPV)choose(FPV);
+}
+const lab=x=>x||'Standard';
+function opts(){
+  const m=curM,uniq=a=>[...new Set(a)];
+  const byFt=vvL().filter(v=>v[2]===$('oFt').value);
+  fill($('oFc'),uniq(byFt.map(v=>lab(v[3]))),true);
+  const byFc=byFt.filter(v=>lab(v[3])===$('oFc').value);
+  fill($('oCm'),uniq(byFc.map(v=>lab(v[4]))),true);
+  const byCm=byFc.filter(v=>lab(v[4])===$('oCm').value);
+  fill($('oGl'),uniq(byCm.map(v=>lab(v[5]))),true);
+  [...$('oGl').options].forEach(o=>{const x=byCm.find(v=>lab(v[5])===o.value);const n=x&&x[9];const pv=n==='A'?' · privacy adjustable':(n==null?'':' · privacy '+(x[10]?'≈':'')+n+'/10');o.textContent=(/special order/i.test(o.value)?'◆ ':'')+o.value+pv});
+  const v=byCm.find(v=>lab(v[5])===$('oGl').value)||m.v[0];
+  quote(v);
+}
+function choose(v){if(!$('oLtW').hidden){$('oLt').value=v[13]||'';ltChange()}$('oFt').value=v[2];opts();$('oFc').value=lab(v[3]);opts();$('oCm').value=lab(v[4]);opts();$('oGl').value=lab(v[5]);opts()}
+function quote(v){
+  const m=curM,tot=installed(v[1],m),SW=!isDoorM(m)||INST==='swap';
+  $('inst').querySelector('[data-t=cut]').hidden=!isDoorM(m);[...$('inst').children].forEach(b=>b.setAttribute('aria-pressed',SW?b.dataset.t==='swap':b.dataset.t==='cut'));
+  const pb=m.b&&(loadB(m.b),PB[m.b]),k=v[7]||m.ph,alt=esc(cur.n)+' '+esc(m.s)+' '+esc(v[4]);
+  if(m.b)loadB(m.b);
+  if(pb&&pb[k])$('dpic').innerHTML=`<img class="ph big" src="${pb[k]}" alt="${alt}"><span class="ref">${String(k).startsWith('illus__')?'Illustration: ODL '+esc(cur.n)+' frame with ODL '+esc(lab(v[5]).replace(/^[\d\/]+" /,''))+' glass. For reference only.':'Photo: ODL'+(v[7]?'':' (this option has no photo of its own)')+'. Image is for reference only.'}</span>`;
+  else if(m.b&&need(m.b,k)||m.b&&PBP[m.b+'|'+k])$('dpic').innerHTML=(TH[m.ph]?`<img class="ph big" src="${TH[m.ph]}" alt="${alt}">`:panel(m.w,m.h,m.sh,v[4],Math.min(460,innerHeight*.55),300))+'<span class="ref">Loading photo…</span>';
+  else if(TH[m.ph])$('dpic').innerHTML=`<img class="ph big" src="${TH[m.ph]}" alt="${alt}"><span class="ref">Photo: ODL. Image is for reference only.</span>`;
+  else $('dpic').innerHTML=panel(m.w,m.h,m.sh,v[4],Math.min(460,innerHeight*.55),300)+'<span class="ref">No ODL photo for this size; drawn to scale.</span>';
+  const QO=!isDoorM(m);$('inst').parentElement.hidden=QO;
+  $('qt').innerHTML=QO?`<tr class="tot"><td colspan="2">Contact us for a quote</td></tr><tr><td colspan="2" class="small" style="text-align:left">${m.k==='sidelight'?'Sidelights':m.k==='addon'?'Add-on blinds':'Transoms'} are quoted after we see your opening, since some need extra trim, materials or labor. Text, email or call and we'll get you a price.</td></tr>`:`<tr class="tot"><td>Estimated installed price</td><td>${money0(tot)}</td></tr><tr><td colspan="2" class="small" style="text-align:left">Includes the glass insert, NC sales tax, delivery and ${SW?'installation in place of your existing glass':'cutting a new opening into your solid door'}. We confirm the final price after measuring your door.</td></tr>`;
+  const msg=`Hi, I'm interested in ${cur.n} ${isDoorM(m)?'door glass':m.k==='addon'?'add-on blinds':m.k}, ${sizeLab(m)}, ${v[2]} frame, ${lab(v[3])}${v[4]&&v[4]!=='Standard'?', '+lab(v[4])+' caming':''}, ${lab(v[5])}. ${QO?'Please send me a quote.':(SW?'Replacing existing glass':'Cut into a solid door')+'. Estimated '+money0(tot)+'.'}`;
+  $('ask').innerHTML=`<b>Ask about this one</b><div class="sizes"><a class="chip exgo" href="sms:+19196324834?&body=${encodeURIComponent(msg)}">Text us</a><a class="chip" href="mailto:dblimgii@gmail.com?subject=${encodeURIComponent('Door glass quote: '+cur.n+' '+sizeLab(m))}&body=${encodeURIComponent(msg+'\n\nMy address / town:\n')}">Email us</a><a class="chip" href="tel:+19196324834">Call (919) 632-4834</a></div>`;
+  CURV=v;$('dPriv').innerHTML=pvMeter(v,'Privacy for this glass:')+(v[12]?` <span class="small">(${esc(v[12])})</span>`:'')+' <button class="why" data-g="privacy" type="button">What do the numbers mean?</button>';
+  $('dSku').innerHTML=isSO(v)?'<span class="so">Special order: allow extra time</span>':'<span class="std">Standard item</span>';
+  const L=vv();
+  $('allSum').textContent='All '+L.length+' options in '+sizeLab(m)+(HIDE_SO?' (special order hidden)':'');
+  $('allT').innerHTML=L.map((x,i)=>`<tr data-k="${i}"${x===v?' class="on"':''}><td>${esc(x[2])}</td><td>${esc(x[3])}</td><td>${esc(x[4])}</td><td>${esc(x[5])}</td><td>${x[9]==='A'?'Adjustable':x[9]==null?'–':(x[10]?'≈':'')+x[9]+'/10'}</td><td>${isDoorM(m)?money0(installed(x[1],m)):'Quote'}${isSO(x)?' <span class="so">◆</span>':''}</td></tr>`).join('');
+  if(EXV)showEx();exBar();
+}
+function setupFilters(){
+  const sizes={},cams={},cols={};let nS=0,nV=0;
+  for(const p of DATA)for(const m of p.m){nS++;sizes[m.s]=(sizes[m.s]||0)+1;for(const v of m.v){nV++;if(v[4])cams[v[4]]=1;if(v[3])cols[v[3]]=1}}
+  $('sP').textContent=DATA.length;$('sS').textContent=nS;$('sV').textContent=nV.toLocaleString();
+  const common=Object.keys(sizes).filter(s=>/^\d/.test(s)).sort(bySize);
+  $('fSize').innerHTML+=common.map(s=>`<option>${esc(s)}</option>`).join('');
+  const fr={};for(const p of DATA)for(const m of p.m)if(m.w&&!m.sh&&/^\d/.test(m.s)){const k=(+(m.w+2).toFixed(2))+'x'+(+(m.h+2).toFixed(2));fr[k]=fr[k]||{n:0,g:m.s};fr[k].n++}
+  $('fFit').innerHTML+=Object.keys(fr).sort(bySize).map(k=>`<option value="${esc(k)}">${esc(k)} (glass ${esc(fr[k].g)})</option>`).join('');
+  $('fCam').innerHTML+=Object.keys(cams).sort().map(s=>`<option>${esc(s)}</option>`).join('');
+  $('fFt').innerHTML+=FR.filter(f=>frPats(f.k)).map(f=>`<option value="${esc(f.k)}">${esc(f.k)}${f.short?' ('+esc(f.short)+')':''}</option>`).join('');
+  $('cats').innerHTML='<button class="chip" id="clrF" type="button" hidden>✕ Clear filters</button><button class="chip" id="gfChip" type="button" hidden aria-label="Remove glass filter"></button>'+CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}" style="--cc:${CC[c]||'#334155'}">${esc(c)}</button>`).join('')+`<button class="chip" id="soChip" aria-pressed="${HIDE_SO}">Hide special order</button>`;
+  $('soChip').addEventListener('click',()=>{HIDE_SO=!HIDE_SO;try{localStorage.setItem('dgc-so',HIDE_SO?'1':'0')}catch(e){}$('soChip').setAttribute('aria-pressed',HIDE_SO);render();if(curM&&$('dlg').open)pickM(curM)});
+}
+['q','fSize','fFit','fCam','fPv','fFt','fMax'].forEach(id=>$(id).addEventListener('input',render));
+const setView=k=>{VIEW=k;try{localStorage.setItem('gis-view',k)}catch(e){}[...$('kindSw').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));render()};
+if(!SHOW_KINDS)$('kindSw').hidden=true;
+$('kindSw').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)setView(b.dataset.k)});
+[...$('kindSw').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===VIEW));
+$('moreF').addEventListener('click',()=>{const f=document.querySelector('.filters'),o=!f.classList.contains('open');f.classList.toggle('open',o);$('moreF').setAttribute('aria-expanded',o);const n=['fSize','fFit','fCam','fPv','fFt'].filter(id=>$(id).value).length;$('moreF').textContent=o?'Hide filters':'More filters'+(n?' ('+n+')':'')});
+
+$('cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;[...$('cats').querySelectorAll('[data-c]')].forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('wall').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)openP(b.dataset.p)});
+$('dSizes').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)pickM(cur.m[+b.dataset.i])});
+$('dMatch').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){pickM(cur.m[+b.dataset.i]);$('dpic').scrollIntoView({block:'nearest'})}});
+['oFt','oFc','oCm','oGl'].forEach(id=>$(id).addEventListener('change',opts));$('oLt').addEventListener('change',ltChange);
+$('allT').addEventListener('click',e=>{const r=e.target.closest('[data-k]');if(r)choose(vv()[+r.dataset.k])});
+$('close').addEventListener('click',()=>$('dlg').close());
+let EXV=false,EXI=0,EXS='x';const XB={};
+const exN=()=>EXS==='m'?(cur.mine||0):(cur.ex||0);
+function exBar(){const b=$('exbar');if(!cur||!(cur.ex||cur.mine)){b.innerHTML='';return}
+  b.innerHTML=EXV?`<button class="chip" data-x="back">Back to the glass</button><button class="chip" data-x="prev" aria-label="Previous photo">‹</button><span class="ref">${EXI+1} of ${exN()}</span><button class="chip" data-x="next" aria-label="Next photo">›</button>`:(cur.mine?`<button class="chip exgo mine" data-x="m">Our installs (${cur.mine})</button>`:'')+(cur.ex?`<button class="chip exgo" data-x="x">See it in a door (${cur.ex})</button>`:'')}
+function showEx(){const key=EXS+'-'+cur.slug,a=XB[key];
+  if(!a){$('dpic').innerHTML='<span class="ref">Loading photos…</span>';const p=cur,s=EXS;Promise.resolve(MAN&&MAN[s]&&MAN[s][key]).then(L=>{if(!L)throw 0;return Promise.all(L.map(it=>crop(it[1]).then(u=>[it[0],u])))}).then(x=>{XB[s+'-'+p.slug]=x;if(EXV&&cur===p&&EXS===s)showEx()}).catch(()=>{$('dpic').innerHTML='<span class="ref">Could not load the photos. Check your signal and try again.</span>'});return}
+  const it=a[EXI%a.length];$('dpic').innerHTML=`<img class="ph big ex" src="${it[1]}" alt="${esc(cur.n)}: ${esc(it[0])}"><span class="ref">${esc(it[0])} · ${EXS==='m'?'Our install':'ODL photo, for reference only'}</span>`;exBar()}
+$('exbar').addEventListener('click',e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;if(x==='m'||x==='x'){EXS=x;EXV=true;EXI=0;showEx()}else if(x==='back'){EXV=false;opts()}else{const n=exN();EXI=(EXI+(x==='next'?1:n-1))%n;showEx()}});
+$('dlg').addEventListener('keydown',e=>{if(!EXV||!cur)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=exN();EXI=(EXI+(e.key==='ArrowRight'?1:n-1))%n;showEx()}});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+const setInst=t=>{INST=t;try{localStorage.setItem('dgc-inst',t)}catch(e){}[...$('inst').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));if(curM)opts();render()};
+$('inst').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)setInst(b.dataset.t)});
+[...$('inst').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===INST));
+
+/* ---------- Frame and glass guides (facts from ODL's frame buyer's guide, ODL's Low-E comparison, impact and sound pages) ---------- */
+const FCOL={White:'#f4f3ef',Oak:'#c9a46b',Mahogany:'#9a5a40'};
+const PROF={
+  Evolve:'M40 40 C48 40 52 31 62 27 L72 23 Q78 20 84 22 L118 22 L118 40 Z',
+  ZEEL:'M34 40 L37 35 L118 35 L118 40 Z',
+  Craftsman:'M12 40 L12 29 L15 27 L118 27 L118 40 Z',
+  Keystone:'M22 40 L27 33 L118 33 L118 40 Z',
+  Standard:'M36 40 C43 40 45 32 51 30 C58 28 57 21 66 19 L118 17 L118 40 Z',
+  TriSys:'M28 40 L28 34 L44 34 L44 28 L60 28 Q65 22 74 22 L118 22 L118 40 Z'};
+function profSvg(k,col){return `<svg width="150" height="56" viewBox="0 0 150 56" aria-hidden="true"><rect x="0" y="40" width="150" height="10" rx="1" fill="#b9c1bd"/><text x="4" y="55" font-size="7" fill="currentColor">door</text><rect x="118" y="6" width="12" height="44" fill="#cfe7ec" stroke="#9fc8d0"/><text x="132" y="12" font-size="7" fill="currentColor">glass</text><path d="${PROF[k]}" fill="${col}" stroke="#555" stroke-width="1"/></svg>`}
+const FR=[
+ {k:'Evolve',short:'classic',kick:'Classic look · ODL\'s everyday frame',img:[['evolve-corner','Corner, white','White'],['evolve-white-close','Close-up, white','White'],['evolve-oak-close','Close-up, oak','Oak'],['evolve-door','On a door, white'],['evolve-oak-door','On a door, oak'],['evolve-white','On a Rill insert, white','White'],['evolve-oak','On a Rill insert, oak','Oak']],
+  pts:['Traditional molded edge that matches most doors and other doorglass','Screws hide under keyed plugs that line themselves up','Dry seal, so no caulk squeezes out around the glass','White needs no painting; Oak woodgrain takes stain or paint'],best:'Most homes, and matching other glass already in the house.',swatch:['White','Oak']},
+ {k:'ZEEL',short:'modern, low profile',kick:'Modern · slim, almost flush',img:[['zeel-corner','Corner, white','White'],['zeel-close','Close-up','White'],['zeel-black','Front corner'],['zeel-door','On a door'],['zeel','On a Rill insert']],
+  pts:['Sits only about 1/4" above the door surface','No screws and no plugs: it clips in','Resists warping in heat and direct sun, even painted a dark color','Comes white; paint or stain to match the door, no primer needed','Fits doors up to 1-3/4" thick'],best:'Newer or modern doors, and doors painted dark colors.',swatch:['White']},
+ {k:'Craftsman',short:'wide, flat',kick:'Wide · flat · architectural',img:[['craft-corner','Corner, oak','Oak'],['craft-white-close','Close-up, white','White'],['craft-oak-close','Close-up, oak','Oak'],['craft-domed','Domed screw covers'],['craft-flat','Flat screw covers'],['craft-white-door','On a door, white'],['craft-oak-door','On a door, oak'],['craft-mah','On a Rill insert, mahogany','Mahogany']],
+  pts:['Broad flat face sized for Craftsman and bungalow style doors','Screw covers come domed or flat','White, Oak or Mahogany woodgrain; the woodgrain colors take paint or stain','The white is not meant to be painted, and ODL rates it for moderate heat'],best:'Craftsman style homes, or when you want the frame to be part of the look.',swatch:['White','Oak','Mahogany']},
+ {k:'Keystone',short:'impact rated',kick:'Impact rated · storm strength',img:[['keystone-corner','Corner','White'],['keystone-close','Close-up'],['keystone-door','On a door'],['keystone','On a Rill insert']],
+  pts:['Rated for ±60 PSF design pressure (wind load)','Comes with laminated impact glass in this catalog','Flat, low 3/8" profile with no visible screw plugs','White only; painting it voids ODL\'s finish warranty'],best:'Storm-prone homes, or the strongest, quietest glass package.',swatch:['White']},
+ {k:'Standard',short:'budget',kick:'Budget-friendly · colonial edge',img:[['standard-corner','Corner, white','White'],['standard-white-close','Close-up, white','White'],['standard-oak-close','Close-up, oak','Oak'],['standard-white-door','On a door, white'],['standard-oak-door','On a door, oak']],
+  pts:['ODL\'s economical frame with a raised colonial edge','Screw covers tap in over the screws; sealed with caulk','White needs primer before painting; Oak must be stained or painted so it doesn\'t discolor','Mostly on arched, oval and older-size inserts here'],best:'Matching an older door, or keeping the price down.',swatch:['White','Oak']},
+ {k:'TriSys',short:'arched transoms',kick:'Millwork style · no plugs',img:null,
+  pts:['Three-piece frame: screws hide under a snap-on cover, so no plugs show','Millwork-style profile','Takes paint or stain well, including dark colors','Only on a few arched transom shapes here'],best:'Arched shapes where you want a clean look with no screw plugs.',swatch:['White','Oak']}];
+const frPats=k=>DATA.filter(p=>p.m.some(m=>m.v.some(v=>v[2]===k))).length;
+const GL=[
+ {k:'clear',t:'Clear',kick:'Just the view',tint:'#eef7f8',layers:'cc0',
+  pts:['Two panes of glass sealed around an air space (insulated glass)','No coating, so nothing tints the view','The least expensive option'],best:'Shaded doors, or when price matters most.',m:g=>/^1"\s*Clear$/.test(g)},
+ {k:'lowe',t:'Low-E',kick:'Energy saver · barely any tint',tint:'#e3f0ee',layers:'c1',
+  pts:['An invisible metal coating (one silver layer) that slows heat moving through the glass','Helps keep heat in during winter and out in summer','Tint is hardly noticeable'],best:'Most doors. The everyday energy upgrade.',m:g=>/^1"\s*Low-E$/.test(g)},
+ {k:'plus',t:'Low-E+',kick:'More insulation · blocks more sun',tint:'#d3e6e3',layers:'c2',
+  pts:['Two silver layers: more insulation and more of the sun\'s heat blocked','ODL suggests it for places with hot summers and cold winters','Slight tint you can notice; costs a little more than Low-E'],best:'Doors that face south or west and get strong afternoon sun.',m:g=>/^1"\s*Low-E\+$/.test(g)},
+ {k:'366',t:'Low-E+366',kick:'Most heat blocking · special order',tint:'#bfd6d4',layers:'c3',
+  pts:['Three silver layers: ODL\'s highest insulation and sun-heat reduction','Noticeable tint; the highest price of the Low-E options','◆ Special order only from ODL'],best:'Doors in full, hot sun most of the day.',m:g=>/^1"\s*Low-E\+366 \(/.test(g)},
+ {k:'lam',t:'Laminated (impact)',kick:'Stays together if hit',tint:'#e3f0ee',layers:'lam',
+  pts:['Glass bonded to a clear plastic layer: if it\'s struck it cracks but holds together instead of falling out','Harder to break through, which also helps security','Quieter: ODL rates impact glass STC 35 vs. 28 for standard glass','Clear (CL) or Low-E (LE); comes with the Keystone impact frame'],best:'Storm protection, security, or a busy street.',m:g=>/^1"\s*CL Laminated$/.test(g)},
+ {k:'stc',t:'Sound control (STC)',kick:'Quieter inside',tint:'#eef7f8',layers:'lam',
+  pts:['A laminated pane inside the sealed unit cuts outside noise','ODL rates it STC 34 vs. 28 for standard 1" clear glass; higher means quieter','Clear or Low-E; offered on Clear Doorglass and Grilles Between Glass'],best:'Homes near traffic, schools or other noise.',m:g=>/^1"\s*Clear STC$/.test(g)},
+ {k:'deco',t:'Decorative & privacy',kick:'The pattern is the glass',tint:'#e8eeed',layers:'cc0',
+  pts:['Textured, beveled or etched glass and metal caming built into the sealed unit','When the glass list shows just the pattern name (like "1\" Rill"), that is the decorative glass itself','Textured glass blurs the view for privacy; how much depends on the pattern','Some textures also come with Low-E or Low-E+ (like "1\" Low-E Rain")'],best:'Style and privacy at the front door.',m:()=>false}];
+const layerSvg=t=>{const c=t==='lam'?'<i class="lam"></i>':'<i></i>',coat=n=>n>0?'<i class="c"></i>':'<i></i>';if(t==='lam')return `<div class="layers"><i></i><b></b><i class="lam"></i></div>`;const n=+t.slice(-1)||0;return `<div class="layers"><i></i><b></b>${coat(n)}</div>`};
+let GTAB='frames',GHL=null,GFROM=false,GPV=null,CURV=null;
+const SCENE=`<svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="200" height="110" fill="#bcd9e6"/><rect y="78" width="200" height="32" fill="#7fa66a"/><rect x="120" y="40" width="60" height="40" fill="#d8c7a6"/><polygon points="115,42 150,20 185,42" fill="#8a4b3a"/><rect x="143" y="56" width="12" height="22" fill="#5b3a2a"/><circle cx="40" cy="46" r="20" fill="#3f7d3a"/><rect x="37" y="60" width="6" height="20" fill="#5b3a2a"/><circle cx="88" cy="52" r="6" fill="#e0b58c"/><rect x="82" y="58" width="12" height="20" rx="3" fill="#c0392b"/><rect x="83" y="78" width="4" height="12" fill="#2c3e50"/><rect x="89" y="78" width="4" height="12" fill="#2c3e50"/><text x="100" y="104" font-size="7" text-anchor="middle" fill="#24461f">MAPLE ST</text></svg>`;
+const PLD=[['0',0,0,'Clear glass. You see straight through.',0,0],['1–3',1,3,'Light texture. People and shapes are easy to make out.',1.6,.04],['4–6',4,6,'Blurs detail. You can tell someone is there, not who.',3.2,.1],['7–8',7,8,'Only blurry shapes and color come through.',6,.2],['9–10',9,10,'Mostly just light comes through.',11,.34]];
+function glassKey(g){g=(g||'').replace(/ /g,' ');if(/STC/.test(g))return 'stc';if(/Laminated/.test(g))return 'lam';if(/366/.test(g))return '366';if(/Low-E\+|LE\+/.test(g))return 'plus';if(/Low-E|LE /.test(g))return 'lowe';if(/Clear/.test(g))return 'clear';return g?'deco':null}
+function openGuide(tab,fromDetail){const pv=tab==='privacy';if(pv)tab='glass';GTAB=tab;GFROM=!!fromDetail&&$('dlg').open;GHL=null;GPV=pv&&GFROM&&CURV?CURV[9]:null;
+  if(GFROM&&!pv){GHL=tab==='frames'?$('oFt').value:glassKey($('oGl').value)}
+  renderGuide();$('guide').showModal();const h=pv?$('privLevels'):$('gBody').querySelector('.hl');if(h)h.scrollIntoView({block:'nearest'})}
+function renderGuide(){
+  [...document.querySelectorAll('[data-gt]')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.gt===GTAB));
+  $('gTitle').textContent='Frame & Glass Guide';
+  const avail=GFROM&&curM?new Set(vv().map(v=>v[2])):null;
+  const pvCount=lo=>DATA.filter(p=>p.m.some(m=>m.v.some(v=>typeof v[9]==='number'&&(lo===0?v[9]===0:v[9]>=lo)))).length;
+  const pvBtn=lo=>lo===0?'Show clear inserts':lo===9?'Show 9 or 10':'Show '+lo+' or more';
+  const privHtml=`<h3 id="privLevels" style="font:800 22px Archivo,sans-serif;margin:4px 0 6px">Privacy rating, 0 to 10</h3><p class="gintro" style="margin-top:0">ODL's number scale runs from 0 for see-through glass to 10 for opaque glass. Numbers here are ODL's own from its 2022 catalog, or from ODL and Western Reflections dealer listings for newer designs. In 2023 ODL switched to four words (Low, Medium, High, Maximum) measured with a spectrophotometer, and the two scales don't line up exactly: Rain was a 9 and is now Medium. Designs that came out after the switch never got a number, so theirs are estimated from ODL's word rating and marked ≈. Enclosed blinds are adjustable. The pictures show roughly what each range looks like from outside; they are illustrations, not ODL photos.</p><div class="plevels">${PLD.map(([r,lo,hi,t,bl,w])=>`<div class="plv${typeof GPV==='number'&&GPV>=lo&&GPV<=hi?' hl':''}"><div class="scene" style="filter:blur(${bl}px);--wash:${w}">${SCENE}</div><div class="t"><b>${r}</b>${esc(t)}<div style="margin-top:8px"><button class="chip" style="height:auto;min-height:34px;font-size:13px;white-space:normal;padding:6px 12px;text-align:left" data-pvshow="${lo}">${pvBtn(lo)} (${pvCount(lo)})</button></div></div></div>`).join('')}</div>`;
+  if(GTAB==='frames'){
+    $('gBody').innerHTML=`<p class="gintro">The frame is the trim that holds the glass in the door, inside and out. All six come from ODL; they differ in look, how they're held on, and what finishes they take. Photos are ODL's: tap the small pictures for a close-up, the screw covers, or the frame on a real door. The first photo of each frame is shot the same way, so you can compare them side by side.</p><div class="fgrid">${FR.map(f=>{const n=frPats(f.k);if(!n)return'';const c0=f.swatch[0];
+      const pic=f.img?`<div class="fimg"><img data-fi="${esc(f.k)}" src="frames/${f.img[0][0]}.webp" alt="${esc(f.k)} frame: ${esc(f.img[0][1])}, ODL photo"></div><div class="fcap" data-fcap="${esc(f.k)}">${esc(f.img[0][1])} · ODL photo</div><div class="thumbs">${f.img.map((g,i)=>`<button data-fg="${esc(f.k)}" data-i="${i}" aria-pressed="${i===0}" aria-label="${esc(g[1])}"><img src="frames/${g[0]}.webp" alt="" loading="lazy"></button>`).join('')}</div>`:`<div class="fimg"><span class="ref">No ODL photo of this frame by itself</span></div>`;
+      const sw=f.swatch.length>1?`<div class="sw">Colors:${f.swatch.map((c,i)=>`<button data-fk="${esc(f.k)}" data-c="${esc(c)}" aria-pressed="${c===((f.img&&f.img[0][2])||f.swatch[0])}" aria-label="${esc(c)}" title="${esc(c)}" style="background:${FCOL[c]}"></button>`).join('')}</div>`:'';
+      const act=avail?(avail.has(f.k)?`<button class="chip exgo" data-use="${esc(f.k)}">Use ${esc(f.k)} on this insert</button>`:`<span class="small">Not offered for this pattern and size</span>`):`<button class="chip" data-show="${esc(f.k)}">Show inserts with ${esc(f.k)} (${n})</button>`;
+      return `<div class="fc${GHL===f.k?' hl':''}"><div><div class="kick">${esc(f.kick)}</div><h3>${esc(f.k)}</h3></div>${pic}${sw}<ul>${f.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="small"><b>Good for:</b> ${esc(f.best)}</div><div class="fact">${act}</div></div>`}).join('')}</div>
+      <div class="gtable"><table><thead><tr><th>Frame</th><th>Look</th><th>Screws show?</th><th>Colors</th><th>Paint or stain</th><th>Impact rated</th></tr></thead><tbody>
+      <tr><td>Evolve</td><td>Classic molded edge</td><td>Hidden under plugs</td><td>White, Oak</td><td>White: not needed. Oak: yes</td><td>No</td></tr>
+      <tr><td>ZEEL</td><td>Slim, about 1/4" tall</td><td>None (clips)</td><td>White</td><td>Yes, any color, no primer</td><td>No</td></tr>
+      <tr><td>Craftsman</td><td>Wide and flat</td><td>Covered (domed or flat caps)</td><td>White, Oak, Mahogany</td><td>Woodgrain colors: yes</td><td>No</td></tr>
+      <tr><td>Keystone</td><td>Flat, 3/8" tall</td><td>No visible plugs</td><td>White</td><td>Voids finish warranty</td><td>Yes, ±60 PSF</td></tr>
+      <tr><td>Standard</td><td>Raised colonial edge</td><td>Covered (tap-in caps)</td><td>White, Oak</td><td>White: prime first. Oak: must finish</td><td>No</td></tr>
+      <tr><td>TriSys</td><td>Millwork style</td><td>None (snap-on cover)</td><td>White, Oak</td><td>Yes</td><td>No</td></tr></tbody></table></div>
+      <p class="gnote">"Glass only" items are replacement glass for a frame already in the door. Frame photos and facts are ODL's, from its Frame Buyer's Guide and ZEEL site.</p>`;
+  }else{
+    const p=DATA.find(x=>x.n==='Clear Doorglass'),m=p&&p.m.find(x=>x.s==='22x64');
+    const price=g=>{if(!m)return null;const vs=m.v.filter(v=>g.m(v[5].replace(/ /g,' ')));return vs.length?Math.min(...vs.map(v=>v[1])):null};
+    const gv=avail?new Set(vv().map(v=>glassKey(v[5]))):null;
+    $('gBody').innerHTML=privHtml+`<h3 style="font:800 22px Archivo,sans-serif;margin:4px 0 6px">Glass types</h3><p class="gintro" style="margin-top:0">Every ODL door glass unit is sealed, insulated glass: two panes with an air space between, about 1" thick overall. Decorative and privacy patterns are built into that unit. What changes below is the coating on the glass and how strong it is. Door glass has to be safety glass by building code (tempered or laminated).</p><div class="fgrid">${GL.map(g=>{const pr=price(g);
+      const gn=DATA.filter(p=>p.m.some(m=>m.v.some(v=>glassKey(v[5])===g.k))).length;const act=gv?(gv.has(g.k)?`<span class="std">Offered for this insert</span>`:`<span class="small">Not offered for this pattern and size</span>`):(gn?`<button class="chip" data-showg="${esc(g.k)}">Show inserts with ${esc(g.t)} (${gn})</button>`:'');
+      return `<div class="fc${GHL===g.k?' hl':''}"><div><div class="kick">${esc(g.kick)}</div><h3>${esc(g.t)}</h3></div><div class="prof">${layerSvg(g.layers)}<span>Tint <span class="tint" style="background:${g.tint}"></span><br>${g.layers==='lam'?'Laminated pane (glass + clear plastic layer)':g.layers==='cc0'?'No coating':'Coating on the inner glass surface'}</span></div><ul>${g.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="small"><b>Good for:</b> ${esc(g.best)}</div>${pr?`<div class="small">Example: Clear Doorglass 22x64, installed from <b>${money0(pr+K.swap)}</b></div>`:''}<div class="fact">${act}</div></div>`}).join('')}</div>
+      <div class="gtable"><table><thead><tr><th>Thickness</th><th>What it's for</th></tr></thead><tbody>
+      <tr><td>1"</td><td>The standard for today's steel and fiberglass doors. Nearly every insert here.</td></tr>
+      <tr><td>1/2" and 7/8"</td><td>Older doors and frames, and glass-only replacements for an existing frame.</td></tr>
+      <tr><td>1-1/4"</td><td>Laminated (impact) enclosed blinds.</td></tr>
+      <tr><td>1-11/16"</td><td>Triple-glazed enclosed blinds: three panes for extra insulation.</td></tr></tbody></table></div>
+      <p class="gnote">◆ means special order only from ODL. Example prices include the insert, tax, delivery and replacing existing glass. Low-E, Low-E+ and Low-E+366 facts from ODL's Low-E comparison; impact and sound (STC) ratings from ODL.</p>`;
+  }
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){e.preventDefault();openGuide(b.dataset.g,!!b.closest('#dlg'))}});
+document.querySelector('.gtabs').addEventListener('click',e=>{const b=e.target.closest('[data-gt]');if(b){GTAB=b.dataset.gt;GHL=GFROM?(GTAB==='frames'?$('oFt').value:glassKey($('oGl').value)):null;renderGuide()}});
+$('gBody').addEventListener('click',e=>{
+  const showG=(f,idx)=>{const g=f.img[idx],im=$('gBody').querySelector(`[data-fi="${f.k}"]`);if(!im)return;im.src='frames/'+g[0]+'.webp';im.alt=f.k+' frame: '+g[1]+', ODL photo';$('gBody').querySelector(`[data-fcap="${f.k}"]`).textContent=g[1]+' · ODL photo';$('gBody').querySelectorAll(`[data-fg="${f.k}"]`).forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===idx))};
+  const t=e.target.closest('[data-fg]');if(t){showG(FR.find(x=>x.k===t.dataset.fg),+t.dataset.i);return}
+  const s=e.target.closest('[data-fk]');if(s){const f=FR.find(x=>x.k===s.dataset.fk),c=s.dataset.c;s.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===s));if(f.img){const idx=f.img.findIndex(g=>g[2]===c&&/Close-up/.test(g[1]));const k=idx>=0?idx:f.img.findIndex(g=>g[2]===c);if(k>=0)showG(f,k)}return}
+  const pz=e.target.closest('[data-pvshow]');if(pz){$('fPv').value=pz.dataset.pvshow;render();$('guide').close();if($('dlg').open)$('dlg').close();$('wall').scrollIntoView({behavior:'smooth'});return}
+  const sg=e.target.closest('[data-showg]');if(sg){GF=sg.dataset.showg;render();$('guide').close();if($('dlg').open)$('dlg').close();$('wall').scrollIntoView({behavior:'smooth'});return}
+  const sh=e.target.closest('[data-show]');if(sh){$('fFt').value=sh.dataset.show;render();$('guide').close();if($('dlg').open)$('dlg').close();$('wall').scrollIntoView({behavior:'smooth'});return}
+  const u=e.target.closest('[data-use]');if(u){$('oFt').value=u.dataset.use;opts();$('guide').close()}});
+$('gclose').addEventListener('click',()=>$('guide').close());
+$('guide').addEventListener('click',e=>{if(e.target===$('guide'))$('guide').close()});
+fetch('site-data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{DATA=d.filter(p=>!p.disc);const fr3=(a,b,c)=>+a+(b?b/c:0);for(const p of DATA)for(const m of p.m)if(!/^\d/.test(m.s)){const r=m.v.map(v=>String(v[5]||'').replace(/\u00a0/g,' ')).join(' ').match(/(\d+)(?:-(\d+)\/(\d+))?"\s*x\s*(\d+)(?:-(\d+)\/(\d+))?"/);if(r)m.s=+fr3(r[1],r[2],r[3]).toFixed(3)+'x'+(+fr3(r[4],r[5],r[6]).toFixed(3))+' transom'}for(const p of DATA)for(const m of p.m)for(const v of m.v){v[8]=privOf(p,v);const r=privNum(p,v);v[9]=r[0];v[10]=r[1]||0;v[12]=r[2]||'';v[11]=lvlOk(p,v)?v[8]:null}setupFilters();render();return fetch('img/manifest.json').then(r=>r.ok?r.json():null).then(mn=>{if(!mn)return;MAN=mn;const ks=Object.keys(mn.t);let n=0;const tick=()=>{if(++n%60===0||n===ks.length){render();if(curM&&$('dlg').open&&!EXV)opts()}};return Promise.all(ks.map(k=>crop(mn.t[k]).then(u=>{TH[k]=u;tick()}).catch(tick)))}).catch(()=>{})}).catch(e=>{$('wall').innerHTML='<p class="empty">The catalog data could not load ('+esc(e.message)+'). Reload to try again.</p>'});
+}
+</script>
