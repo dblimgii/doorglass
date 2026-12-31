@@ -508,7 +508,7 @@ function quote(v){
   $('inst').querySelector('[data-t=cut]').hidden=!isDoorM(m);[...$('inst').children].forEach(b=>b.setAttribute('aria-pressed',SW?b.dataset.t==='swap':b.dataset.t==='cut'));
   const pb=m.b&&(loadB(m.b),PB[m.b]),k=v[7]||m.ph,alt=esc(cur.n)+' '+esc(m.s)+' '+esc(v[4]);
   if(m.b)loadB(m.b);
-  if(pb&&pb[k])$('dpic').innerHTML=`<img class="ph big" src="${pb[k]}" alt="${alt}"><span class="ref">${String(k).startsWith('illus__')?'Illustration: ODL '+esc(cur.n)+' frame with ODL '+esc(lab(v[5]).replace(/^[\d\/]+" /,''))+' glass. For reference only.':'Photo: ODL'+(v[7]?'':' (this option has no photo of its own)')+'. Image is for reference only.'}</span>`;
+  if(pb&&pb[k])$('dpic').innerHTML=`<img class="ph big" src="${pb[k]}" alt="${alt}"><span class="ref">${String(k).startsWith('illus__')&&/_Bronze_/.test(k)?'Illustration: ODL photo with the grilles shown in bronze. For reference only.':String(k).startsWith('illus__')?'Illustration: ODL '+esc(cur.n)+' frame with ODL '+esc(lab(v[5]).replace(/^[\d\/]+" /,''))+' glass. For reference only.':'Photo: ODL'+(v[7]?'':' (this option has no photo of its own)')+'. Image is for reference only.'}</span>`;
   else if(m.b&&need(m.b,k)||m.b&&PBP[m.b+'|'+k])$('dpic').innerHTML=(TH[m.ph]?`<img class="ph big" src="${TH[m.ph]}" alt="${alt}">`:panel(m.w,m.h,m.sh,v[4],Math.min(460,innerHeight*.55),300))+'<span class="ref">Loading photo…</span>';
   else if(TH[m.ph])$('dpic').innerHTML=`<img class="ph big" src="${TH[m.ph]}" alt="${alt}"><span class="ref">Photo: ODL. Image is for reference only.</span>`;
   else $('dpic').innerHTML=panel(m.w,m.h,m.sh,v[4],Math.min(460,innerHeight*.55),300)+'<span class="ref">No ODL photo for this size; drawn to scale.</span>';
